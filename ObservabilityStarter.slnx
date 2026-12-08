@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Shared.Observability/Shared.Observability.csproj" />
+    <Project Path="src/Shared.Observability.Serilog/Shared.Observability.Serilog.csproj" />
+    <Project Path="src/Starter.Api/Starter.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Shared.Observability.Tests/Shared.Observability.Tests.csproj" />
+    <Project Path="tests/Starter.Api.Tests/Starter.Api.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,46 @@
+name: Release
+
+# Tag vX.Y.Z -> build, test, pack, push to NuGet (only if secret NUGET_API_KEY is set), GitHub release.
+
+on:
+  push:
+    tags: [ 'v*.*.*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Version from tag
+        id: v
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: dotnet build ObservabilityStarter.slnx --configuration Release -p:Version=${{ steps.v.outputs.version }}
+
+      - name: Test
+        run: dotnet test ObservabilityStarter.slnx --configuration Release --no-build
+
+      - name: Pack
+        run: dotnet pack src/Shared.Observability/Shared.Observability.csproj --configuration Release --no-build --output artifacts -p:Version=${{ steps.v.outputs.version }}
+
+      - name: Push to NuGet.org
+        if: env.NUGET_API_KEY != ''
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: artifacts/*.nupkg
+          generate_release_notes: true
