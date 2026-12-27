@@ -84,5 +84,9 @@ dotnet pack src/Shared.Observability/Shared.Observability.csproj -c Release -o a
 dotnet pack src/Shared.Observability.Serilog/Shared.Observability.Serilog.csproj -c Release -o artifacts
 ```
 
+## Part of the Mizan / Maqam .NET Ecosystem
+- [DotNetDevMCP](https://github.com/csa7mdm/DotNetDevMCP) - Zero-dependency local Roslyn + MSBuild MCP server for .NET coding agents
+- [Mizan](https://github.com/csa7mdm/mizan) - Local-first multi-agent control plane
+
 ## License
-Commercial license. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+MIT License. See [LICENSE](LICENSE).
